@@ -73,6 +73,13 @@ export default function Navbar() {
                             Blogs
                         </Link>
                         <Link
+                            href="/assets"
+                            target="_self"
+                            className="rounded-full px-4 py-2 hover:bg-secondary hover:text-(--accent-navy) transition-all duration-300"
+                        >
+                            Assets
+                        </Link>
+                        <Link
                             href="https://chat.codebhaiya.com"
                             target="_blank"
                             className="flex items-center gap-1.5 rounded-full bg-black px-4 py-2 text-sm text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
@@ -109,6 +116,13 @@ export default function Navbar() {
                             onClick={toggleNavbar}
                         >
                             Blogs
+                        </Link>
+                        <Link
+                            href="/assets"
+                            className="w-full px-4 py-3 text-right hover:bg-secondary transition-all duration-300"
+                            onClick={toggleNavbar}
+                        >
+                            Assets
                         </Link>
                         <Link
                             href="https://chat.codebhaiya.com"
