@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Download, Package } from "lucide-react";
 
 type StyleCategory =
     | "Kinetic Type"
@@ -18,6 +18,15 @@ type StyleItem = {
     description: string;
     prompt: string;
     preview: string;
+};
+
+type SkillItem = {
+    id: string;
+    title: string;
+    description: string;
+    tags: string[];
+    downloadUrl: string;
+    fileName: string;
 };
 
 const styles: StyleItem[] = [
@@ -93,8 +102,23 @@ const styles: StyleItem[] = [
     },
 ];
 
+const skills: SkillItem[] = [
+    {
+        id: "s01",
+        title: "Cartoon Shorts",
+        description:
+            "Create animated cartoon short videos with AI. Offers 10 ideas, writes the script, turns your voiceover into a finished vertical MP4 with music and SFX — flat 2D bean-head characters in a colourful 3D world.",
+        tags: ["Video", "Animation", "AI", "Storytelling"],
+        downloadUrl:
+            "https://github.com/abhinayjangde/portfolio/releases/download/skills-v1/cartoon-shorts.zip",
+        fileName: "cartoon-shorts.zip",
+    },
+];
+
 const categories = [
     "All",
+    "Skills",
+    "Prompts",
     "Kinetic Type",
     "Hand-Drawn",
     "Screen and UI",
@@ -219,12 +243,97 @@ function StyleCard({ item }: { item: StyleItem }) {
     );
 }
 
+function SkillPreview() {
+    return (
+        <div className="style-preview skill-preview" aria-hidden="true">
+            <div className="skill-filmstrip">
+                <span className="skill-frame" />
+                <span className="skill-frame" />
+                <span className="skill-frame" />
+                <span className="skill-frame" />
+            </div>
+            <div className="skill-character">
+                <span className="skill-head" />
+                <span className="skill-body" />
+            </div>
+            <div className="skill-character skill-char-two">
+                <span className="skill-head" />
+                <span className="skill-body" />
+            </div>
+            <span className="skill-sparkle s1">✦</span>
+            <span className="skill-sparkle s2">✦</span>
+            <span className="skill-sparkle s3">★</span>
+            <span className="skill-clapboard">
+                <span className="skill-clap-top" />
+                <span className="skill-clap-body">
+                    <b>SCENE 01</b>
+                    <i>TAKE 1</i>
+                </span>
+            </span>
+        </div>
+    );
+}
+
+function SkillCard({ item }: { item: SkillItem }) {
+    return (
+        <article className="style-card skill-card-wrap">
+            <SkillPreview />
+            <div className="style-card-body">
+                <div className="style-meta">
+                    <span>
+                        <Package size={12} style={{ display: "inline", verticalAlign: "-1px", marginRight: 4 }} />
+                        Skill
+                    </span>
+                    <span>{item.tags[0]}</span>
+                </div>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+                <div className="skill-tags">
+                    {item.tags.map((tag) => (
+                        <span key={tag} className="skill-tag">{tag}</span>
+                    ))}
+                </div>
+                <a
+                    className="style-copy-button skill-download-button"
+                    href={item.downloadUrl}
+                    download={item.fileName}
+                    rel="noopener noreferrer"
+                >
+                    <Download size={15} />
+                    Download .zip
+                </a>
+            </div>
+        </article>
+    );
+}
+
 export default function AssetsPage() {
     const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
-    const visibleStyles = useMemo(
-        () => activeCategory === "All" ? styles : styles.filter((item) => item.category === activeCategory),
-        [activeCategory],
-    );
+
+    const isSkillsTab = activeCategory === "Skills";
+    const isPromptsTab = activeCategory === "Prompts";
+
+    const visibleStyles = useMemo(() => {
+        if (isSkillsTab) return [];
+        const promptCategories: StyleCategory[] = [
+            "Kinetic Type",
+            "Hand-Drawn",
+            "Screen and UI",
+            "Data",
+            "Talking Head",
+            "Illustrated",
+        ];
+        if (isPromptsTab) return styles;
+        if (activeCategory === "All") return styles;
+        return styles.filter((item) => item.category === activeCategory);
+    }, [activeCategory, isSkillsTab, isPromptsTab]);
+
+    const visibleSkills = useMemo(() => {
+        if (isSkillsTab || activeCategory === "All") return skills;
+        return [];
+    }, [activeCategory, isSkillsTab]);
+
+    const totalCount = styles.length + skills.length;
 
     return (
         <main className="assets-page">
@@ -237,11 +346,15 @@ export default function AssetsPage() {
                         </div>
                         <p>Watch a sample, then copy its prompt. Each one rebuilds the look around your content.</p>
                     </div>
-                    <span className="assets-count"><b>07</b> styles<br />to make your own</span>
+                    <span className="assets-count"><b>{String(totalCount).padStart(2, "0")}</b> assets<br />to make your own</span>
                 </div>
                 <div className="assets-filters" role="group" aria-label="Filter styles by category">
                     {categories.map((category) => {
-                        const count = category === "All" ? styles.length : styles.filter((item) => item.category === category).length;
+                        let count: number;
+                        if (category === "All") count = totalCount;
+                        else if (category === "Skills") count = skills.length;
+                        else if (category === "Prompts") count = styles.length;
+                        else count = styles.filter((item) => item.category === category).length;
                         return (
                             <button
                                 key={category}
@@ -256,9 +369,18 @@ export default function AssetsPage() {
                     })}
                 </div>
             </section>
-            <section className="styles-grid" aria-label="Available styles">
-                {visibleStyles.map((item) => <StyleCard item={item} key={item.id} />)}
-            </section>
+
+            {visibleSkills.length > 0 && (
+                <section className="styles-grid" aria-label="Available skills">
+                    {visibleSkills.map((item) => <SkillCard item={item} key={item.id} />)}
+                </section>
+            )}
+
+            {visibleStyles.length > 0 && (
+                <section className={`styles-grid${visibleSkills.length > 0 ? " skills-grid-gap" : ""}`} aria-label="Available styles">
+                    {visibleStyles.map((item) => <StyleCard item={item} key={item.id} />)}
+                </section>
+            )}
         </main>
     );
 }

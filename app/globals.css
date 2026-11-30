@@ -851,6 +851,150 @@ html {
     .style-card h2 { font-size: 1.45rem; }
 }
 
+/* Skills grid spacing when both sections appear */
+.skills-grid-gap { margin-top: 20px; }
+
+/* ============================================
+   Skill Card – Cartoon / Animation preview
+   ============================================ */
+
+.skill-preview {
+    position: relative;
+    background: linear-gradient(145deg, #1a1035, #2b1a4e 40%, #3d1f6d 80%);
+    overflow: hidden;
+}
+
+/* Filmstrip */
+.skill-filmstrip {
+    position: absolute;
+    top: 10%;
+    left: -4%;
+    right: -4%;
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+    transform: rotate(-6deg);
+    opacity: 0.18;
+}
+.skill-frame {
+    flex: 0 0 54px;
+    height: 42px;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+}
+
+/* Bean-head characters */
+.skill-character {
+    position: absolute;
+    bottom: 18%;
+    left: 28%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.skill-char-two { left: auto; right: 24%; bottom: 22%; transform: scale(0.82); }
+.skill-head {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffd166;
+    box-shadow: inset -6px -4px 0 #e6a833, 3px 4px 0 rgba(0,0,0,0.15);
+}
+.skill-char-two .skill-head { background: #6ec6ff; box-shadow: inset -6px -4px 0 #4aa8e0, 3px 4px 0 rgba(0,0,0,0.15); }
+.skill-body {
+    width: 28px;
+    height: 32px;
+    margin-top: -4px;
+    border-radius: 14px 14px 8px 8px;
+    background: #ef476f;
+    box-shadow: inset -5px -3px 0 #c5324f, 3px 4px 0 rgba(0,0,0,0.12);
+}
+.skill-char-two .skill-body { background: #06d6a0; box-shadow: inset -5px -3px 0 #04b384, 3px 4px 0 rgba(0,0,0,0.12); }
+
+/* Sparkles */
+.skill-sparkle {
+    position: absolute;
+    color: #ffd166;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    animation: skill-twinkle 2.4s ease-in-out infinite;
+}
+.skill-sparkle.s1 { top: 22%; left: 15%; animation-delay: 0s; }
+.skill-sparkle.s2 { top: 30%; right: 12%; font-size: 0.7rem; animation-delay: 0.8s; }
+.skill-sparkle.s3 { bottom: 20%; left: 54%; font-size: 0.65rem; color: #ef476f; animation-delay: 1.5s; }
+
+@keyframes skill-twinkle {
+    0%, 100% { opacity: 0.4; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.15) rotate(15deg); }
+}
+
+/* Clapboard */
+.skill-clapboard {
+    position: absolute;
+    top: 14%;
+    right: 11%;
+    width: 72px;
+    transform: rotate(8deg);
+}
+.skill-clap-top {
+    display: block;
+    height: 14px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #1a1a2e,
+        #1a1a2e 5px,
+        #ffd166 5px,
+        #ffd166 10px
+    );
+    border-radius: 3px 3px 0 0;
+}
+.skill-clap-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 7px;
+    background: #1a1a2e;
+    border-radius: 0 0 3px 3px;
+    color: #fff;
+    font-size: 0.42rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+.skill-clap-body i { font-style: normal; color: #ffd166; }
+
+/* Tags */
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.skill-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* Download button */
+.skill-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #3d1f6d, #6b2fa0) !important;
+    color: #f3eee4 !important;
+}
+.skill-download-button:hover {
+    background: linear-gradient(135deg, #4e2888, #7d3bb8) !important;
+    transform: translateY(-1px);
+}
+
 /* Warm Editorial Creator system */
 :root {
     --bg-canvas: #f4f5f9;

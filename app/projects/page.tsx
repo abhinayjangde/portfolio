@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function Projects() {
     return (
-        <main className="min-h-screen">
+        <main className="relative left-1/2 min-h-screen w-[min(1080px,_calc(100vw_-_48px))] -translate-x-1/2 max-[560px]:w-[calc(100vw_-_36px)]">
             <ProjectsSkillPage projects={projects} />
         </main>
     );

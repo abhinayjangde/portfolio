@@ -151,7 +151,7 @@ export default function ProjectsSkillPage({
 
     return (
         <div className="min-h-screen text-[#e0e0e0]">
-            <div className="max-w-5xl mx-auto px-6 py-16">
+            <div className="w-full px-0 py-16">
                 {/* Hero Section - Two Column Layout */}
                 <header className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 mb-20">
                     {/* Left Column - Title & Command */}
