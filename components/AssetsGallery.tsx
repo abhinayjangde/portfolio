@@ -27,6 +27,7 @@ type SkillItem = {
     tags: string[];
     downloadUrl: string;
     fileName: string;
+    preview: string;
 };
 
 const styles: StyleItem[] = [
@@ -112,6 +113,18 @@ const skills: SkillItem[] = [
         downloadUrl:
             "https://github.com/abhinayjangde/portfolio/releases/download/skills-v1/cartoon-shorts.zip",
         fileName: "cartoon-shorts.zip",
+        preview: "cartoon",
+    },
+    {
+        id: "s02",
+        title: "Faceless Shorts",
+        description:
+            "Narrated faceless YouTube Shorts, TikToks and Reels made 100% in code — script, free local AI voice, word-synced captions, animated shots, sound and music, rendered to MP4. Six styles: Deep Dive 3D, Night File 3D, Inside Out, Stick Story, Paper Atlas, and Toon Tale. No API keys, no credits, $0.",
+        tags: ["Video", "Faceless", "Free", "Local AI"],
+        downloadUrl:
+            "https://github.com/abhinayjangde/portfolio/releases/download/skills-v2/faceless-shorts.zip",
+        fileName: "faceless-shorts.zip",
+        preview: "faceless",
     },
 ];
 
@@ -243,7 +256,29 @@ function StyleCard({ item }: { item: StyleItem }) {
     );
 }
 
-function SkillPreview() {
+function SkillPreview({ kind }: { kind: string }) {
+    if (kind === "faceless") {
+        return (
+            <div className="style-preview faceless-preview" aria-hidden="true">
+                <div className="faceless-phone">
+                    <div className="faceless-screen">
+                        <span className="faceless-silhouette" />
+                        <div className="faceless-caption-bar">
+                            <span className="faceless-word w-active">What</span>
+                            <span className="faceless-word">happens</span>
+                            <span className="faceless-word">if</span>
+                        </div>
+                        <div className="faceless-waveform">
+                            <span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /><span />
+                        </div>
+                    </div>
+                </div>
+                <span className="faceless-badge">$0</span>
+                <span className="faceless-label">LOCAL AI</span>
+            </div>
+        );
+    }
+
     return (
         <div className="style-preview skill-preview" aria-hidden="true">
             <div className="skill-filmstrip">
@@ -277,7 +312,7 @@ function SkillPreview() {
 function SkillCard({ item }: { item: SkillItem }) {
     return (
         <article className="style-card skill-card-wrap">
-            <SkillPreview />
+            <SkillPreview kind={item.preview} />
             <div className="style-card-body">
                 <div className="style-meta">
                     <span>
@@ -315,16 +350,7 @@ export default function AssetsPage() {
 
     const visibleStyles = useMemo(() => {
         if (isSkillsTab) return [];
-        const promptCategories: StyleCategory[] = [
-            "Kinetic Type",
-            "Hand-Drawn",
-            "Screen and UI",
-            "Data",
-            "Talking Head",
-            "Illustrated",
-        ];
-        if (isPromptsTab) return styles;
-        if (activeCategory === "All") return styles;
+        if (isPromptsTab || activeCategory === "All") return styles;
         return styles.filter((item) => item.category === activeCategory);
     }, [activeCategory, isSkillsTab, isPromptsTab]);
 
