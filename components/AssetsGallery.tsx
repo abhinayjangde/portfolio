@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { Check, Copy, Download, Package } from "lucide-react";
 
 type StyleCategory =
+    | "Skills"
+    | "Prompts"
     | "Kinetic Type"
     | "Hand-Drawn"
     | "Screen and UI"
