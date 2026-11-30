@@ -21,8 +21,8 @@ export default function Navbar() {
 
     return (
         <>
-            <header className="sticky top-0 z-20 bg-transparent backdrop-blur-sm transition-all duration-500 ease-out">
-                <nav className="relative left-1/2 flex min-h-20 w-[min(1080px,calc(100vw-48px))] -translate-x-1/2 items-center justify-between gap-6 py-4">
+            <header className="sticky top-0 z-20 ">
+                <nav className="relative left-1/2 flex min-h-10 w-[min(1080px,calc(100vw-48px))] -translate-x-1/2 items-center justify-between gap-6 py-4 bg-transparent backdrop-blur-sm transition-all duration-500 ease-out">
                     <div className="">
                         <Link
                             href="/"
