@@ -262,8 +262,13 @@ function SkillPreview({ kind }: { kind: string }) {
     if (kind === "faceless") {
         return (
             <div className="style-preview faceless-preview" aria-hidden="true">
+                <div className="faceless-xray">
+                    <span className="faceless-xray-head" />
+                    <span className="faceless-xray-ribs" />
+                </div>
                 <div className="faceless-phone">
                     <div className="faceless-screen">
+                        <span className="faceless-halo" />
                         <span className="faceless-silhouette" />
                         <div className="faceless-caption-bar">
                             <span className="faceless-word w-active">What</span>
