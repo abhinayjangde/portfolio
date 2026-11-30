@@ -9,6 +9,8 @@ import { IProjects } from "../types/Projects";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
+import { Suspense } from "react";
+import YouTubeVideos from "@/components/YouTubeVideos";
 
 const recentProject: IProjects[] = [
     {
@@ -86,6 +88,24 @@ export default function Home() {
                     projects={recentProject}
                     title={"featured projects"}
                 />
+
+                <Suspense
+                    fallback={
+                        <section aria-label="YouTube videos" className="space-y-4">
+                            <div className="h-10 w-56 animate-pulse rounded bg-(--border-subtle)" />
+                            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                                {[0, 1, 2].map((item) => (
+                                    <div
+                                        key={item}
+                                        className="aspect-video animate-pulse rounded-2xl bg-(--border-subtle)"
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    }
+                >
+                    <YouTubeVideos />
+                </Suspense>
 
                 <Achievements />
                 <Education />
